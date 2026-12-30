@@ -1,7 +1,5 @@
 # Build and deploy a custom MCP server
 
-Dec 30, 2026 · @Swapnil
-
 This guide takes you from an empty folder to a FastMCP server that runs locally in Claude Desktop, then on Railway as a custom connector. Commands are for Windows PowerShell.
 
 ## Prerequisites
@@ -47,37 +45,9 @@ fastmcp version
 
 ## 2. Add the server code
 
-Replace the contents of `main.py` with this starter server, then swap in your own tools. It uses STDIO on your machine and HTTP when a `PORT` variable is set, as it is on Railway.
-
-```python
-import os
-
-from fastmcp import FastMCP
-
-mcp = FastMCP("my-mcp-server")
-
-
-@mcp.tool
-def add(a: int, b: int) -> int:
-    """Add two numbers."""
-    return a + b
-
-
-@mcp.tool
-def greet(name: str) -> str:
-    """Greet a person by name."""
-    return f"Hello, {name}!"
-
-
-if __name__ == "__main__":
-    port = os.environ.get("PORT")
-    if port:
-        # Hosted: serve over HTTP at /mcp
-        mcp.run(transport="http", host="0.0.0.0", port=int(port))
-    else:
-        # Local: use STDIO
-        mcp.run()
-```
+1. Add your server code to `main.py`.
+2. Make it use STDIO on your machine, for the Inspector and Claude Desktop.
+3. Make it use HTTP when Railway sets the `PORT` variable, listening on host `0.0.0.0` at that port.
 
 ## 3. Test locally and connect Claude Desktop
 
