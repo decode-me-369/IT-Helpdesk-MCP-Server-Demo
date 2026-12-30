@@ -22,8 +22,8 @@ where.exe uv
 2. Create the project folder and open it in VS Code. Run the remaining commands in the VS Code terminal.
 
 ```powershell
-mkdir pw-genai-mcp-server-dev
-cd pw-genai-mcp-server-dev
+mkdir genai-mcp-server-dev
+cd genai-mcp-server-dev
 code .
 ```
 
